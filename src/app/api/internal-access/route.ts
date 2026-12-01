@@ -58,19 +58,54 @@ export async function POST(request: Request) {
   }
 
   const payload = await readPayload(request);
+  const rawCode = payload.code?.trim() ?? "";
 
-  if (!payload.code || !verifyInternalAccessCode(payload.code)) {
+  if (!rawCode) {
+    return NextResponse.json({ error: "Acceso no autorizado." }, { status: 401 });
+  }
+
+  let claims: { rol?: string; label?: string; codeId?: string } | null = null;
+  if (verifyInternalAccessCode(rawCode)) {
+    claims = { rol: "ADMIN", label: "Administrador" };
+  } else {
+    const ensaliaUrl = process.env.INTERNAL_ENSALIA_URL || "https://app.labsico.tech";
+    const secret = process.env.INTERNAL_ACCESS_SECRET || "";
+    try {
+      const verifyRes = await fetch(`${ensaliaUrl}/api/auth/verify-code`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-internal-access-secret": secret
+        },
+        body: JSON.stringify({ code: rawCode })
+      });
+      if (verifyRes.ok) {
+        const data = (await verifyRes.json()) as { valid?: boolean; rol?: string; label?: string; codeId?: string };
+        if (data.valid) {
+          claims = { rol: data.rol, label: data.label, codeId: data.codeId };
+        }
+      }
+    } catch {
+      // fallback to unauthorized
+    }
+  }
+
+  if (!claims) {
     return NextResponse.json({ error: "Acceso no autorizado." }, { status: 401 });
   }
 
   attempts.delete(clientKey);
 
-  const response = NextResponse.json({ ok: true });
-  response.cookies.set(INTERNAL_ACCESS_COOKIE, getInternalAccessToken(), {
+  const host = request.headers.get("host")?.split(":")[0] ?? "";
+  const cookieDomain = host === "labsico.tech" || host.endsWith(".labsico.tech") ? ".labsico.tech" : undefined;
+
+  const response = NextResponse.json({ ok: true, rol: claims.rol });
+  response.cookies.set(INTERNAL_ACCESS_COOKIE, getInternalAccessToken(Date.now(), claims), {
     httpOnly: true,
-    sameSite: "strict",
+    sameSite: "lax",
     secure: shouldUseSecureCookie(request),
     path: "/",
+    ...(cookieDomain ? { domain: cookieDomain } : {}),
     maxAge: getInternalSessionMaxAge()
   });
 
@@ -78,12 +113,16 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const host = request.headers.get("host")?.split(":")[0] ?? "";
+  const cookieDomain = host === "labsico.tech" || host.endsWith(".labsico.tech") ? ".labsico.tech" : undefined;
+
   const response = NextResponse.json({ ok: true });
   response.cookies.set(INTERNAL_ACCESS_COOKIE, "", {
     httpOnly: true,
-    sameSite: "strict",
+    sameSite: "lax",
     secure: shouldUseSecureCookie(request),
     path: "/",
+    ...(cookieDomain ? { domain: cookieDomain } : {}),
     maxAge: 0
   });
 

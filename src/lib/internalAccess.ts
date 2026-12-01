@@ -36,9 +36,19 @@ function sign(value: string) {
   return createHmac("sha256", getSessionSecret()).update(value).digest("hex");
 }
 
-export function getInternalAccessToken(now = Date.now()) {
+export function getInternalAccessToken(
+  now = Date.now(),
+  claims?: { rol?: string; label?: string; codeId?: string }
+) {
   const expiresAt = now + SESSION_MAX_AGE_SECONDS * 1000;
-  const payload = Buffer.from(JSON.stringify({ exp: expiresAt })).toString("base64url");
+  const payload = Buffer.from(
+    JSON.stringify({
+      exp: expiresAt,
+      rol: claims?.rol ?? "ADMIN",
+      ...(claims?.label ? { label: claims.label } : {}),
+      ...(claims?.codeId ? { codeId: claims.codeId } : {})
+    })
+  ).toString("base64url");
   const signature = sign(payload);
   return `${payload}.${signature}`;
 }
