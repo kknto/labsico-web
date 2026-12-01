@@ -2,9 +2,21 @@ import type { InternalPlatform } from "./types";
 
 const REPORTES_URL = process.env.INTERNAL_REPORTES_URL || "https://reportes-seybaplaya.onrender.com";
 const SLIPFORM_URL = process.env.INTERNAL_SLIPFORM_URL || "https://deslizados-labsico.onrender.com";
+const ENSALIA_URL = process.env.INTERNAL_ENSALIA_URL || "https://ensalia.carlos-canto-007.workers.dev";
 const GESTION_URL = process.env.INTERNAL_GESTION_URL;
 
 const configuredPlatforms: InternalPlatform[] = [
+  {
+    id: "ensalia",
+    name: "Ensalia — Laboratorio y Control de Calidad",
+    description:
+      "Plataforma operativa para registro de obras, colados, muestras de concreto, programación de ensayes, inventario de equipos e informes PDF.",
+    owner: "Laboratorio / Operación",
+    group: "Obra",
+    status: "Disponible",
+    url: ENSALIA_URL,
+    envKey: "INTERNAL_ENSALIA_URL"
+  },
   {
     id: "reportes-clientes",
     name: "Reportes de clientes",
