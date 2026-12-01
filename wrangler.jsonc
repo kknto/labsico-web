@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "labsico-web",
+  "main": ".open-next/worker.js",
+  "workers_dev": true,
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "labsico.tech",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.labsico.tech",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_LABSICO_WHATSAPP": "5219982134937",
+    "NEXT_PUBLIC_LABSICO_EMAIL": "contacto@labsico.mx",
+    "NEXT_PUBLIC_LABSICO_PHONE": "+52 1 998-213-4937",
+    "NEXT_PUBLIC_LABSICO_ADDRESS": "C. 6 99, 77536 Cancun, Q.R. Plus Code 44V9+QX Cancun, Quintana Roo",
+    "NEXT_PUBLIC_LABSICO_MAP_URL": "https://www.google.com/maps/search/?api=1&query=C.%206%2099%2C%2077536%20Cancun%2C%20Q.R.%2044V9%2BQX%20Cancun%2C%20Quintana%20Roo",
+    "INTERNAL_COOKIE_SECURE": "true",
+    "INTERNAL_REPORTES_URL": "https://reportes-seybaplaya.onrender.com",
+    "INTERNAL_SLIPFORM_URL": "https://deslizados-labsico.onrender.com",
+    "INTERNAL_ENSALIA_URL": "https://ensalia.carlos-canto-007.workers.dev",
+    "QUOTE_TO_EMAIL": "contacto@labsico.mx"
+  }
+}

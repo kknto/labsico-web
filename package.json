@@ -4,13 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build.mjs",
+    "build:next": "next build",
     "start": "next start",
     "start:render": "node scripts/start-render.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "catalog:check": "node scripts/validate-catalog.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "cloudflare:build": "node scripts/build.mjs --cloudflare",
+    "deploy": "node scripts/build.mjs --cloudflare && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -20,6 +23,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@playwright/test": "^1.62.1",
     "@types/node": "^22.10.2",
     "@types/nodemailer": "^8.0.1",
@@ -27,6 +31,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.33.0",
     "eslint-config-next": "^16.3.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "^4.170.0"
   }
 }
