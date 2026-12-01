@@ -2,7 +2,7 @@ import type { InternalPlatform } from "./types";
 
 const REPORTES_URL = process.env.INTERNAL_REPORTES_URL || "https://reportes-seybaplaya.onrender.com";
 const SLIPFORM_URL = process.env.INTERNAL_SLIPFORM_URL || "https://deslizados-labsico.onrender.com";
-const ENSALIA_URL = process.env.INTERNAL_ENSALIA_URL || "https://ensalia.carlos-canto-007.workers.dev";
+const ENSALIA_URL = process.env.INTERNAL_ENSALIA_URL || "https://app.labsico.tech";
 const GESTION_URL = process.env.INTERNAL_GESTION_URL;
 
 const configuredPlatforms: InternalPlatform[] = [

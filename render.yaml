@@ -35,7 +35,7 @@ services:
       - key: INTERNAL_SLIPFORM_URL
         value: "https://deslizados-labsico.onrender.com"
       - key: INTERNAL_ENSALIA_URL
-        value: "https://ensalia.carlos-canto-007.workers.dev"
+        value: "https://app.labsico.tech"
       - key: INTERNAL_GESTION_URL
         sync: false
       - key: SMTP_HOST

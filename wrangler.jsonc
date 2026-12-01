@@ -28,7 +28,7 @@
     "INTERNAL_COOKIE_SECURE": "true",
     "INTERNAL_REPORTES_URL": "https://reportes-seybaplaya.onrender.com",
     "INTERNAL_SLIPFORM_URL": "https://deslizados-labsico.onrender.com",
-    "INTERNAL_ENSALIA_URL": "https://ensalia.carlos-canto-007.workers.dev",
+    "INTERNAL_ENSALIA_URL": "https://app.labsico.tech",
     "QUOTE_TO_EMAIL": "contacto@labsico.mx"
   }
 }
